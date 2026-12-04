@@ -73,5 +73,8 @@ def main():
     for identificador, lectures in dades.items():
         mitjanes[identificador] = mitjana(lectures)
     print(mitjanes)  # {'T1': 21.0, 'T2': 18.0, 'T3': None}
+      print("Exercici 4")
+    print(informe_sensor("T1", [20.0, 22.0]))
+    print(informe_sensor("T0", []))
 
     
