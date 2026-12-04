@@ -19,8 +19,7 @@ temperatures = [-10.0, 0.0, 25.0]
 tensions_mv = [0, 3300, 5000]
 # TODO: obtén i mostra dues llistes amb les conversions.
 import conversions as conv
-temperatures_kelvins = [conv.celsius_a_kelvin(t) for t in temperatures]
-tensions_volts = [conv.milivolts_a_volts(v) for v in tensions_mv]       
+
 
 # Exercici 3 - Intermedi. Resum d'una xarxa de sensors
 # Importa únicament mitjana del mòdul sensors.
@@ -68,5 +67,11 @@ def main():
     print(temperatures_k)  # [263.15, 273.15, 298.15]
     print(tensions_v)  # [0.0, 3.3, 5.0]
     # Si una entrada és buida, el bucle no afegeix elements a la llista.
+      print("Exercici 3")
+    dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
+    mitjanes = {}
+    for identificador, lectures in dades.items():
+        mitjanes[identificador] = mitjana(lectures)
+    print(mitjanes)  # {'T1': 21.0, 'T2': 18.0, 'T3': None}
 
     
