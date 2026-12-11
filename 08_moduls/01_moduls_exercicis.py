@@ -77,4 +77,5 @@ def main():
     print(informe_sensor("T1", [20.0, 22.0]))
     print(informe_sensor("T0", []))
 
-    
+if __name__ == "__main__":
+    main()
