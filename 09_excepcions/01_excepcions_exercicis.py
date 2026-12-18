@@ -30,7 +30,14 @@ def mostrar_tensions(tensions):
 # La resta han de produir ValueError, gestionat en les demostracions.
 entrades_humitat = ["0", "100", "45.5", "-1", "101", "nan", "inf", "error"]
 # TODO: defineix la funció i mostra resultats o un missatge de rebuig.
-
+def validar_humitat(text):
+    """Retorna una humitat finita de 0 a 100 o genera ValueError."""
+    humitat = float(text)
+    if not math.isfinite(humitat):
+        raise ValueError("La humitat ha de ser finita.")
+    if humitat < 0 or humitat > 100:
+        raise ValueError("La humitat ha d'estar entre 0 i 100.")
+    return humitat
 
 # Exercici 3 - Intermedi. Fitxer absent i finalització
 # Dins de TemporaryDirectory crea només una ruta a 'absent.txt' amb Path.
@@ -42,7 +49,17 @@ entrades_humitat = ["0", "100", "45.5", "-1", "101", "nan", "inf", "error"]
 # Sortida esperada: T1=21.5 / Intent acabat.
 # Mantén tots els fitxers dins de la carpeta temporal.
 # TODO: importa Path i TemporaryDirectory i prova els dos camins.
-
+def mostrar_fitxer(ruta):
+    """Intenta llegir un fitxer i informa sempre de la finalització."""
+    try:
+        with open(ruta, encoding="utf-8") as fitxer:
+            contingut = fitxer.read()
+    except FileNotFoundError:
+        print("Fitxer absent")
+    else:
+        print(contingut)
+    finally:
+        print("Intent acabat")
 
 # Exercici 4 - Repte opcional. Filtrar lectures de temperatura
 # Defineix filtrar_temperatures(textos) que retorni (valides, rebutjades).
@@ -53,3 +70,11 @@ entrades_humitat = ["0", "100", "45.5", "-1", "101", "nan", "inf", "error"]
 # Amb [] ha de retornar ([], 0). Amb ['nan', 'inf'] ha de retornar ([], 2).
 textos = ["-40", "21.5", "85", "86", "avaria", "nan"]
 # TODO: captura ValueError per cada lectura i continua amb les següents.
+def validar_temperatura(text):
+    """Retorna una temperatura finita dins del rang simulat [-40, 85]."""
+    temperatura = float(text)
+    if not math.isfinite(temperatura):
+        raise ValueError("La temperatura ha de ser finita.")
+    if temperatura < -40 or temperatura > 85:
+        raise ValueError("Temperatura fora del rang simulat.")
+    return temperatura
